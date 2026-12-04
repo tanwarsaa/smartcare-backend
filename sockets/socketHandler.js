@@ -4,6 +4,7 @@ const User = require('../models/User');
 const SymptomReport = require('../models/SymptomReport');
 const ChatMessage = require('../models/ChatMessage');
 const Emergency = require('../models/Emergency');
+const connectDB = require('../config/db');
 const { canUserAccessAssignedInteraction } = require('../utils/caseHelpers');
 const { isDoctorVerified } = require('../middlewares/authMiddleware');
 
@@ -169,7 +170,7 @@ const socketHandler = (io) => {
         time: new Date().toLocaleTimeString()
       };
       try {
-        if (mongoose.connection.readyState === 1) {
+        if (connectDB.isStorageReady()) {
           await Emergency.create({
             patientId: alertPayload.patientId,
             patientName: alertPayload.name,
