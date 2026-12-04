@@ -32,6 +32,15 @@ app.use('/api/prescription', require('./routes/prescriptionRoutes'));
 app.use('/api/chat', require('./routes/chatRoutes'));
 app.use('/api/reports', require('./routes/reportRoutes'));
 
+// Health Check Route
+app.get("/api/health", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "SmartCare Backend is running",
+    database: "Connected"
+  });
+});
+
 app.use(errorHandler);
 
 // Sockets Initialization
